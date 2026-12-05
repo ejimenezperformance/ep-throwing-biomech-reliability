@@ -1,0 +1,6 @@
+data/raw/
+data/processed/
+*.c3d
+*.rar
+__pycache__/
+.pytest_cache/

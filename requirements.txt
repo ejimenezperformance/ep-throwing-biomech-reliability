@@ -1,0 +1,6 @@
+numpy
+scipy
+pandas
+matplotlib
+ezc3d
+pytest
