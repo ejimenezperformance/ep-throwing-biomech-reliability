@@ -1,4 +1,4 @@
-# EP Throwing Biomechanics Pipeline
+# EP Throwing Biomechanics Reliability
 
 **Decision question:** Which throwing biomechanics metrics are reliable enough to drive player-development decisions?
 
