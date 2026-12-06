@@ -54,6 +54,20 @@ Non-dominant arm: lower reliability (elbow extension velocity ICC 0.49; ball spe
 
 Event note: the dataset defines ball release as the frame when the ball–hand distance has grown 10%, i.e. slightly after the true release. This is why the elbow-extension peak can fall just after the labelled release and why many arm-load peaks fall on the last frame before it.
 
+### External check / Verificación externa
+
+The dataset authors published Spearman correlations between ball speed and peak kinematics for the first and last week (Ozkaya et al., ISBS Proceedings, 2017; journal version: Korean J Sport Biomech 27:19–23, DOI 10.5103/KJSB.2017.27.1.19). Only fragments of their results table could be read (the full text was not reachable), so this is a partial check, and the table's throwing hand is not fully clear from the readable text (the abstract mentions the non-dominant side).
+
+| Correlation with ball speed | Authors, week 1 → last week | This repo, non-dominant arm | This repo, dominant arm |
+|---|---|---|---|
+| Max shoulder external rotation | NS → −0.18 (p = .005) | −0.07 (NS) → −0.33 (p < .001) | 0.19 → 0.18 |
+| Peak shoulder internal-rotation velocity | −0.16 → 0.14 | 0.42 → 0.70 | 0.32 → 0.79 |
+
+- Max ER: same pattern on the non-dominant arm (no relation in week 1, a negative one by the last week). `CONFIRMED` partial replication.
+- Internal-rotation velocity: **not reproduced.** This repo measures the humerus's own spin about its long axis in the lab frame, which also carries trunk rotation; the authors most likely differentiated a shoulder joint angle. Different quantities, and this is also the noisiest metric here (CV > 20%). `INTERPRETATION`: the definition, not an error, is the likely cause, but this could not be checked without their full methods.
+
+Script: `src/external_check.py`.
+
 ### Filter cutoff / Frecuencia de corte
 
 Winter's residual analysis on 72 dominant throws (12 per subject, 3 axes of 2 markers per segment) gives median cutoffs of 14 Hz (hand), 13.5 Hz (upper arm), 13 Hz (forearm), 12.5 Hz (trunk) and 11.5 Hz (pelvis). A single 13 Hz low-pass is used for all markers (`results/residual_analysis.csv`).
@@ -124,6 +138,7 @@ All references are listed and checked in [`docs/REFERENCES.md`](docs/REFERENCES.
 
 - **v0.7:** file-name parsing made tolerant of a stray double underscore (`S3_NDP_01__WO`). S3 and S7 added; multi-subject reliability (`src/reliability_multi.py`).
 
+- **v1.1:** partial external check against the dataset authors' published correlations (max ER pattern reproduced; humeral internal-rotation velocity not reproduced, reported).
 - **v1.0:** references checked against publishers/indexes; ICC bands now also reported on the 95% CI as Koo & Li recommend. Forearm longitudinal and hand radii of gyration (de Leva) remain unconfirmed and are flagged.
 - **v0.9:** filter cutoff justified with residual analysis and a sensitivity check; README figure added.
 - **v0.8:** S5 and S6 added. Arm moments also reported normalised to body weight × height using the paper's Table 1 (`data/meta/anthropometrics.csv`).
